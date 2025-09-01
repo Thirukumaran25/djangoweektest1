@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1 class="text-2xl font-bold">{{ object.title }}</h1>
+<img src="{{ object.image.url }}" alt="{{ object.title }}" class="my-4 w-full max-w-xl rounded">
+<p>{{ object.description }}</p>
+{% if object.link %}
+    <a href="{{ object.link }}" target="_blank" class="text-blue-600 underline mt-4 block">Visit Project</a>
+{% endif %}
+{% if user.is_authenticated %}
+<div class="mt-4 space-x-4">
+    <a href="{% url 'project-update' object.pk %}" class="bg-yellow-500 text-white px-4 py-2 rounded">Edit</a>
+    <a href="{% url 'project-delete' object.pk %}" class="bg-red-600 text-white px-4 py-2 rounded">Delete</a>
+</div>
+{% endif %}
+{% endblock %}
